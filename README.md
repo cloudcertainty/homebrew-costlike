@@ -31,22 +31,21 @@ A plain `brew uninstall --cask costlike` keeps the data.
 
 ## Where versions come from
 
-The app repository is private, so nothing here talks to GitHub releases.
-Everything comes from the public download proxy on costlike.com:
+The version comes from costlike.com, and the files from the public repository that holds
+the releases, [costlike-app-download](https://github.com/cloudcertainty/costlike-app-download):
 
 | URL | Used for |
 |---|---|
 | `https://costlike.com/api/updates.json` | `latest.version` - the release marked latest (never a draft or pre-release); also the cask's `livecheck` |
-| `https://costlike.com/api/download/v<ver>/SHA256SUMS.txt` | the pinned SHA256 of each disk image |
-| `https://costlike.com/api/download/v<ver>/CostLike-<ver>-arm64.dmg` | Apple silicon disk image, downloaded at install time |
-| `https://costlike.com/api/download/v<ver>/CostLike-<ver>-x64.dmg` | Intel disk image |
+| `https://github.com/cloudcertainty/costlike-app-download/releases/download/v<ver>/SHA256SUMS.txt` | the pinned SHA256 of each disk image |
+| `https://github.com/cloudcertainty/costlike-app-download/releases/download/v<ver>/CostLike-<ver>-arm64.dmg` | Apple silicon disk image, downloaded at install time |
+| `https://github.com/cloudcertainty/costlike-app-download/releases/download/v<ver>/CostLike-<ver>-x64.dmg` | Intel disk image |
 
-The versioned URLs stream the file directly (no redirect) and must keep
+The versioned URLs must keep
 working for as long as the cask points at that version - so a release the tap
 has picked up must never be set back to draft or deleted.
 
-A release promoted in the app repo can take up to an hour to show up in
-`updates.json` (the proxy caches the release list). The daily run picks it up
+A promoted release shows up in `updates.json` within about ten minutes. The daily run picks it up
 the next morning; run the workflow by hand to publish sooner.
 
 ## How an update is published
@@ -93,7 +92,7 @@ brew audit --cask --strict --online costlike
 ## Notes
 
 - The cask does **not** contain the app; Homebrew downloads the disk image
-  from costlike.com and verifies it against the pinned SHA256.
+  from GitHub and verifies it against the pinned SHA256.
 - Releases from v0.11.2 on are Developer ID signed and notarized, which is
   what Homebrew requires of casks in the main `homebrew/cask` repository.
   Getting in there still needs enough public use to meet its notability rules.

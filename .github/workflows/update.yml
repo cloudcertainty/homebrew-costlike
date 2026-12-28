@@ -86,7 +86,11 @@ jobs:
       - name: brew style
         run: brew style --cask "$TAP/costlike"
 
+      # The disk images are on GitHub, so the audit asks its API about the release. Without a
+      # token it shares the hourly limit of every other job on the same runner address.
       - name: brew audit
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: brew audit --cask --strict --online "$TAP/costlike"
 
       - name: Install, check the version, uninstall
