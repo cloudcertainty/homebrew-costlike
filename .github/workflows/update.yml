@@ -80,6 +80,8 @@ jobs:
           brew tap-new --no-git "$TAP"
           mkdir -p "$(brew --repo "$TAP")/Casks"
           cp costlike.rb "$(brew --repo "$TAP")/Casks/costlike.rb"
+          # Homebrew 6 loads casks from other taps only when they are trusted.
+          brew trust --cask "$TAP/costlike"
 
       - name: brew style
         run: brew style --cask "$TAP/costlike"

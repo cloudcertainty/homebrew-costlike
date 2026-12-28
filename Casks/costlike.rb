@@ -2,9 +2,9 @@ cask "costlike" do
   arch arm: "arm64", intel: "x64"
 
   # version and both sha256 lines are rewritten by scripts/update.sh; keep each on one line.
-  version "0.11.2"
-  sha256 arm:   "6d0247e292daad09f972af45d9b840518fdcb527fb82eb730be25e790d3c90b9",
-         intel: "1c7cf5387ea172cfb2d5594500f31d498ea35e0f66c5b52db3645f450e65a767"
+  version "0.12.0"
+  sha256 arm:   "6f364969f19edb9f66a26705d01b4378d7b101d01ca86e9aab240d4d0e2638fc",
+         intel: "40e1b79386911ba8a59e3f151f4c4c69cbd5a6427d2519716be2c957acd27952"
 
   url "https://costlike.com/api/download/v#{version}/CostLike-#{version}-#{arch}.dmg"
   name "CostLike"
