@@ -6,7 +6,8 @@ cask "costlike" do
   sha256 arm:   "6f364969f19edb9f66a26705d01b4378d7b101d01ca86e9aab240d4d0e2638fc",
          intel: "40e1b79386911ba8a59e3f151f4c4c69cbd5a6427d2519716be2c957acd27952"
 
-  url "https://costlike.com/api/download/v#{version}/CostLike-#{version}-#{arch}.dmg"
+  url "https://github.com/cloudcertainty/costlike-app-download/releases/download/v#{version}/CostLike-#{version}-#{arch}.dmg",
+      verified: "github.com/cloudcertainty/costlike-app-download/"
   name "CostLike"
   desc "Cloud cost management for AWS, Azure, Google Cloud, Hetzner and GitHub"
   homepage "https://costlike.com/"

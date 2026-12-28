@@ -7,13 +7,13 @@
 #
 # The hashes come from the release's own SHA256SUMS.txt. Before they are pinned, both
 # disk images are downloaded and hashed here, so a checksum file that disagrees with what
-# the site actually serves fails the update instead of shipping a cask that cannot install.
+# is actually served fails the update instead of shipping a cask that cannot install.
 #
 # Prints the cask's version on the last line; exits 0 whether or not anything changed.
 set -euo pipefail
 
 manifest='https://costlike.com/api/updates.json'
-download='https://costlike.com/api/download'
+download='https://github.com/cloudcertainty/costlike-app-download/releases/download'
 cask="$(cd "$(dirname "$0")/.." && pwd)/Casks/costlike.rb"
 
 current=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$cask")
