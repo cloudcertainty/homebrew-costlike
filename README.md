@@ -1,8 +1,10 @@
+<img src="icons/costlike.png" alt="CostLike logo" width="96">
+
 # homebrew-costlike
 
 [Homebrew](https://brew.sh/) tap for [CostLike](https://costlike.com) - a
 desktop app for cloud cost management across AWS, Azure, Google Cloud, Hetzner
-Cloud and GitHub, with a local cache and a built-in MCP server.
+Cloud, GitHub, OpenAI and Anthropic, with a local cache and a built-in MCP server.
 
 The cask lives in [`Casks/costlike.rb`](./Casks/costlike.rb); new releases are
 picked up by the [`Update costlike cask`](./.github/workflows/update.yml) GitHub
