@@ -2,9 +2,9 @@ cask "costlike" do
   arch arm: "arm64", intel: "x64"
 
   # version and both sha256 lines are rewritten by scripts/update.sh; keep each on one line.
-  version "0.12.0"
-  sha256 arm:   "6f364969f19edb9f66a26705d01b4378d7b101d01ca86e9aab240d4d0e2638fc",
-         intel: "40e1b79386911ba8a59e3f151f4c4c69cbd5a6427d2519716be2c957acd27952"
+  version "0.13.0"
+  sha256 arm:   "9d9bf0a51d3d8b690ccec300e891846afc3ed1a8e832fc9033988c5676516116",
+         intel: "87c956d28fa88686fa6a1c125cd813da287dbade674fd7d6eccec5d2d79a17c4"
 
   url "https://github.com/cloudcertainty/costlike-app-download/releases/download/v#{version}/CostLike-#{version}-#{arch}.dmg",
       verified: "github.com/cloudcertainty/costlike-app-download/"
