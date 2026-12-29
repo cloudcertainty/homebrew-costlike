@@ -34,6 +34,7 @@ jobs:
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
       version: ${{ steps.changes.outputs.version }}
+      cask: ${{ steps.cask.outputs.cask }}
     steps:
       - uses: actions/checkout@v4
 
@@ -55,10 +56,11 @@ jobs:
           echo "Cask version:         $version"
           echo "Working tree changed: $changed"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cask
-          path: Casks/costlike.rb
+      # The next jobs get the cask as an output: a small text file needs no artifact, which
+      # would stay in storage for 90 days.
+      - name: Hand the cask to the next jobs
+        id: cask
+        run: echo "cask=$(base64 -w0 Casks/costlike.rb)" >> "$GITHUB_OUTPUT"
 
   # brew style, brew audit and a real install, on macOS, before anything is committed:
   # a cask that cannot install never reaches the tap.
@@ -71,9 +73,10 @@ jobs:
       HOMEBREW_NO_INSTALL_CLEANUP: '1'
       TAP: cloudcertainty/costlike-ci
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: cask
+      - name: Write the cask
+        env:
+          CASK: ${{ needs.update.outputs.cask }}
+        run: printf '%s' "$CASK" | base64 --decode > costlike.rb
 
       - name: Stage the cask in a scratch tap
         run: |
@@ -116,10 +119,10 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: cask
-          path: Casks
+      - name: Write the cask
+        env:
+          CASK: ${{ needs.update.outputs.cask }}
+        run: printf '%s' "$CASK" | base64 --decode > Casks/costlike.rb
 
       - name: Commit and tag
         run: |
